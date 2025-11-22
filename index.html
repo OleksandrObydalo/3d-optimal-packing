@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>Упаковка неравных шаров — визуализация</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://esm.sh/three@0.158.0",
+      "three/controls/OrbitControls": "https://esm.sh/three@0.158.0/examples/jsm/controls/OrbitControls"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div id="app">
+    <canvas id="c"></canvas>
+    <div id="ui">
+      <div class="row">
+        <label>Число шаров <input id="count" type="range" min="5" max="200" value="50"></label>
+        <span id="countVal">50</span>
+      </div>
+      <div class="row">
+        <label>Радиус (min,max) <input id="rmin" type="number" step="0.1" value="0.5" style="width:60px"> — <input id="rmax" type="number" step="0.1" value="1.5" style="width:60px"></label>
+      </div>
+      <div class="row">
+        <button id="generate">Сгенерировать</button>
+        <button id="relax">Запустить релакс</button>
+        <button id="stop" disabled>Остановить</button>
+      </div>
+      <div class="row">
+        <label>Шаг релакса (0.01–0.5) <input id="step" type="range" min="0.01" max="0.5" step="0.01" value="0.1"></label>
+        <span id="stepVal">0.10</span>
+      </div>
+      <div class="row small">
+        <a id="pdf" href="/o-zadachah-upakovok-neravnyh-sharov-v-trehmernom-prostranstve.pdf" target="_blank">Исходный PDF — читать</a>
+      </div>
+      <div class="row small muted">Используйте мышь или жесты для вращения/масштабирования. Контейнер — ограниченная кубическая область.</div>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
+

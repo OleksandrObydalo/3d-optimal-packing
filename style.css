@@ -1,0 +1,35 @@
+:root{
+  --bg:#0f1720;
+  --panel:rgba(255,255,255,0.06);
+  --accent:#ffb86b;
+  --muted:rgba(255,255,255,0.6);
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+html,body,#app{height:100%; margin:0; background:var(--bg); color:#fff; font-family:Inter,Segoe UI,Roboto,Arial}
+#app{position:relative; overflow:hidden}
+canvas{display:block; width:100%; height:100vh}
+#ui{
+  position: absolute;
+  left:12px;
+  top:12px;
+  width:320px;
+  background:var(--panel);
+  padding:10px;
+  border-radius:10px;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.6);
+}
+.row{display:flex; align-items:center; gap:8px; margin:6px 0}
+.row.small{font-size:12px}
+label{font-size:13px; color:var(--muted); display:flex; gap:8px; align-items:center}
+input[type=range]{width:140px}
+button{background:linear-gradient(180deg,var(--accent),#ff9b3b); border:0; padding:8px 10px; border-radius:8px; color:#111; font-weight:600; cursor:pointer}
+button:disabled{opacity:0.5; cursor:default}
+#countVal,#stepVal{min-width:36px; text-align:center; color:var(--muted)}
+a{color:#9bd3ff; text-decoration:none}
+.muted{color:rgba(255,255,255,0.6); font-size:12px}
+@media(max-width:420px){
+  #ui{left:8px; top:8px; right:8px; width:auto; padding:8px; border-radius:12px}
+  canvas{height:100vh}
+}
+
